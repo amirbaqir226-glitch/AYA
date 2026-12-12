@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preferences, dialect settings, custom instructions, and robot appearance configuration.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "dialect": {
+          "type": "string",
+          "enum": ["ar-EG", "ckb-IQ", "ar-IQ", "ar-SA", "en-US", "es-ES"],
+          "maxLength": 16
+        },
+        "voiceProfile": {
+          "type": "string",
+          "enum": ["playful", "warm", "crisp", "deep"],
+          "maxLength": 32
+        },
+        "autoSpeak": {
+          "type": "boolean"
+        },
+        "speechRate": {
+          "type": "number"
+        },
+        "speechPitch": {
+          "type": "number"
+        },
+        "customInstructions": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "outOfControlMode": {
+          "type": "boolean"
+        },
+        "robotConfig": {
+          "type": "object",
+          "properties": {
+            "color": { "type": "string", "maxLength": 32 },
+            "eyeStyle": { "type": "string", "maxLength": 32 },
+            "accessory": { "type": "string", "maxLength": 32 }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "dialect",
+        "voiceProfile",
+        "autoSpeak",
+        "speechRate",
+        "speechPitch",
+        "customInstructions",
+        "robotConfig",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A persistent conversation session with AYA and optional collaborating second AI agent.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["chat", "task", "hard"],
+          "maxLength": 16
+        },
+        "dialect": {
+          "type": "string",
+          "enum": ["ar-EG", "ckb-IQ", "ar-IQ", "ar-SA", "en-US", "es-ES"],
+          "maxLength": 16
+        },
+        "activeSecondAgent": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "mode", "dialect", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message in a chat session, optionally containing generated website/game HTML.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "aya", "agent"],
+          "maxLength": 16
+        },
+        "agentName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "agentRole": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "generatedHtml": {
+          "type": "string",
+          "maxLength": 250000
+        },
+        "generatedTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "generatedImageUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "generatedImageTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "chatId", "role", "content", "createdAt"]
+    },
+    "GeneratedProject": {
+      "title": "GeneratedProject",
+      "description": "Saved website, mini-game, or interactive tool generated by AYA.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["website", "game", "tool"],
+          "maxLength": 24
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "category", "html", "prompt", "createdAt", "updatedAt"]
+    },
+    "WorkspaceTask": {
+      "title": "WorkspaceTask",
+      "description": "Actionable workspace task, timer, or automation created in Task mode.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "type": {
+          "type": "string",
+          "enum": ["timer", "automation", "build", "note"],
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "paused"],
+          "maxLength": 24
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "endTimeMs": {
+          "type": "number"
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "type", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings, dialect preferences, custom system instructions, and robot appearance."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User chat sessions in AYA."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's chat session."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/GeneratedProject" },
+      "description": "Generated websites and mini-games saved by the user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/WorkspaceTask" },
+      "description": "Timers, automations, and workspace tasks created by the user."
+    }
+  }
+}

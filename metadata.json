@@ -1,0 +1,6 @@
+{
+  "name": "AYA — AI Assistant",
+  "description": "AYA is a dark-mode multi-dialect AI assistant with an interactive robot avatar, push-to-talk voice, live webcam vision, multi-agent collaboration, task automation, and a live website & mini-game builder.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

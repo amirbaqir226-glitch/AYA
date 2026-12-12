@@ -1,0 +1,98 @@
+/**
+ * Security Rules Verification Suite for AYA (mirrors security_spec.md "Dirty Dozen").
+ * Intended for execution with @firebase/rules-unit-testing against the Firestore Emulator.
+ */
+export const dirtyDozenVectors = [
+  {
+    name: '1. Identity Spoofing on UserProfile create',
+    path: 'users/bob',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'create',
+    payload: { uid: 'bob', displayName: 'Bob', email: 'bob@example.com' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Cross-Tenant Chat list',
+    path: 'users/bob/chats',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'list',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Unverified Email write',
+    path: 'users/alice/projects/proj1',
+    auth: { uid: 'alice', email_verified: false },
+    op: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Ghost Field injection on UserProfile',
+    path: 'users/alice',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'create',
+    payload: { uid: 'alice', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Orphaned Message write without parent Chat',
+    path: 'users/alice/chats/missing_chat/messages/m1',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Message chatId mismatch',
+    path: 'users/alice/chats/chat1/messages/m1',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'create',
+    payload: { chatId: 'chat2' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Client timestamp forgery',
+    path: 'users/alice/projects/p1',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'create',
+    payload: { createdAt: new Date('2020-01-01T00:00:00Z') },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Immutable field mutation on Chat update',
+    path: 'users/alice/chats/c1',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'update',
+    payload: { userId: 'bob' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Path ID poisoning',
+    path: 'users/alice/tasks/bad..id!@#',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Value poisoning on Task update',
+    path: 'users/alice/tasks/t1',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'update',
+    payload: { status: 'hacked', title: 'x'.repeat(500) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Terminal state mutation on completed Task',
+    path: 'users/alice/tasks/t_done',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'update',
+    payload: { title: 'Tampered after completion' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Type spoofing in robotConfig map',
+    path: 'users/alice',
+    auth: { uid: 'alice', email_verified: true },
+    op: 'update',
+    payload: { robotConfig: { color: 12345, eyeStyle: 'round', accessory: 'none' } },
+    expected: 'PERMISSION_DENIED',
+  },
+];
